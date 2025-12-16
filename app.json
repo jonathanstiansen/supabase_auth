@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "android-supabase-test",
+    "scheme": "levelup.hockey.demo",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -21,7 +21,17 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.philia.androidsupabasetest"
+      "package": "com.philia.androidsupabasetest",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "category": ["BROWSABLE", "DEFAULT"],
+          "data": [
+            { "scheme": "levelup.hockey.demo", "host": "auth", "pathPrefix": "/callback" },
+            { "scheme": "levelup.hockey.demo", "host": "auth", "pathPrefix": "/reset" }
+          ]
+        }
+      ]
     },
     "web": {
       "output": "static",
@@ -40,7 +50,9 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-web-browser",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,

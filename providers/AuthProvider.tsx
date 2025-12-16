@@ -1,0 +1,69 @@
+import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { AppState, Platform } from 'react-native'
+import * as Linking from 'expo-linking'
+import { Session, User } from '@supabase/supabase-js'
+import { supabase } from '../lib/supabase'
+import { createSessionFromRedirectUrl } from '../lib/authOAuth'
+
+type AuthCtx = {
+  session: Session | null
+  user: User | null
+  loading: boolean
+  recovery: boolean
+}
+
+const Ctx = createContext<AuthCtx>({ session: null, user: null, loading: true, recovery: false })
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [session, setSession] = useState<Session | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [recovery, setRecovery] = useState(false)
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session)
+      setLoading(false)
+    })
+
+    const { data: sub } = supabase.auth.onAuthStateChange((event, next) => {
+      setSession(next)
+      setRecovery(event === 'PASSWORD_RECOVERY')
+    })
+
+    return () => sub.subscription.unsubscribe()
+  }, [])
+
+  useEffect(() => {
+    if (Platform.OS === 'web') return
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') supabase.auth.startAutoRefresh()
+      else supabase.auth.stopAutoRefresh()
+    })
+    return () => sub.remove()
+  }, [])
+
+  useEffect(() => {
+    const handle = async (url: string) => {
+      try {
+        await createSessionFromRedirectUrl(url)
+      } catch (e) {
+        console.log('deepLinkAuthError', String(e))
+      }
+    }
+
+    Linking.getInitialURL().then((u) => u && handle(u))
+    const sub = Linking.addEventListener('url', (e) => handle(e.url))
+    return () => sub.remove()
+  }, [])
+
+  const value = useMemo(
+    () => ({ session, user: session?.user ?? null, loading, recovery }),
+    [session, loading, recovery]
+  )
+
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>
+}
+
+export function useAuth() {
+  return useContext(Ctx)
+}
