@@ -5,9 +5,10 @@
   "version": "54.0.35",
   "scripts": {
     "start": "expo start",
+    "start:pixel": "emulator -avd Pixel_API34",
     "reset-project": "node ./scripts/reset-project.js",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "expo start --web",
     "lint": "expo lint",
     "draft": "npx eas-cli@latest workflow:run create-draft.yml",
