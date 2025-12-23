@@ -4,6 +4,7 @@ import * as Linking from 'expo-linking'
 import { Session, User } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
 import { createSessionFromRedirectUrl } from '../lib/authOAuth'
+import { isRecoveryPending, clearRecoveryPending } from '../lib/authPasswordReset'
 
 type AuthCtx = {
   session: Session | null
@@ -49,7 +50,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const handle = async (url: string) => {
       try {
+        // Check if this is a recovery URL (contains /auth/reset)
+        const isResetUrl = url.includes('/auth/reset')
+        const recoveryPending = await isRecoveryPending()
+
+        console.log('deepLinkHandle', { url, isResetUrl, recoveryPending })
+
         await createSessionFromRedirectUrl(url)
+
+        // If this was a recovery flow, trigger recovery state
+        if (isResetUrl || recoveryPending) {
+          console.log('triggering recovery mode')
+          await clearRecoveryPending()
+          setRecovery(true)
+        }
       } catch (e) {
         console.log('deepLinkAuthError', String(e))
       }
