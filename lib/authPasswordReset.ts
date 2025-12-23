@@ -1,8 +1,7 @@
-import { makeRedirectUri } from 'expo-auth-session'
 import { supabase } from './supabase'
 
-const APP_SCHEME = 'levelup.hockey.demo'
-export const resetRedirectTo = makeRedirectUri({ scheme: APP_SCHEME, path: 'auth/reset' })
+const APP_SCHEME = 'com.levelapp.levelapp'
+export const resetRedirectTo = `${APP_SCHEME}://auth/callback`
 
 export async function requestPasswordReset(email: string) {
   const res = await supabase.auth.resetPasswordForEmail(email, { redirectTo: resetRedirectTo })

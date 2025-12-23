@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "levelup.hockey.demo",
+    "scheme": "com.levelapp.levelapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -27,8 +27,8 @@
           "action": "VIEW",
           "category": ["BROWSABLE", "DEFAULT"],
           "data": [
-            { "scheme": "levelup.hockey.demo", "host": "auth", "pathPrefix": "/callback" },
-            { "scheme": "levelup.hockey.demo", "host": "auth", "pathPrefix": "/reset" }
+            { "scheme": "com.levelapp.levelapp", "host": "auth", "pathPrefix": "/callback" },
+            { "scheme": "com.levelapp.levelapp", "host": "auth", "pathPrefix": "/reset" }
           ]
         }
       ]

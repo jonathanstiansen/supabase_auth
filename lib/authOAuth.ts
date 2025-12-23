@@ -5,7 +5,7 @@ import { supabase } from './supabase'
 
 WebBrowser.maybeCompleteAuthSession()
 
-const APP_SCHEME = 'levelup.hockey.demo'
+const APP_SCHEME = 'com.levelapp.levelapp'
 export const oauthRedirectTo = makeRedirectUri({ scheme: APP_SCHEME, path: 'auth/callback' })
 
 export async function createSessionFromRedirectUrl(url: string) {
