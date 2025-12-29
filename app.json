@@ -10,7 +10,7 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.philia.androidsupabasetest"
+      "bundleIdentifier": "com.levelapp.levelapp"
     },
     "android": {
       "adaptiveIcon": {
@@ -21,7 +21,7 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.philia.androidsupabasetest",
+      "package": "com.levelapp.levelapp",
       "intentFilters": [
         {
           "action": "VIEW",
