@@ -93,7 +93,7 @@ export default function SignInScreen() {
 
       <View style={styles.divider}>
         <View style={styles.dividerLine} />
-        <Text style={styles.dividerText}>or</Text>
+        <Text style={styles.dividerText}>or continue with Google</Text>
         <View style={styles.dividerLine} />
       </View>
 
@@ -103,6 +103,14 @@ export default function SignInScreen() {
         disabled={loading}
       >
         <Text style={styles.googleButtonText}>Sign in with Google</Text>
+      </Pressable>
+
+      <Pressable
+        style={[styles.button, styles.googleButton]}
+        onPress={handleGoogleSignIn}
+        disabled={loading}
+      >
+        <Text style={styles.googleButtonText}>Create with Google</Text>
       </Pressable>
 
       <Link href="/(auth)/forgot-password" asChild>
