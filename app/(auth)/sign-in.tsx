@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { View, Text, TextInput, Pressable, StyleSheet, Alert } from 'react-native';
 import { Link } from 'expo-router';
 import { signInWithPassword, signUp } from '@/lib/auth';
+import { signInWithGoogle, getGoogleSignInError, isGoogleSignInAvailable } from '@/lib/authGoogle';
 
 export default function SignInScreen() {
   const [email, setEmail] = useState('');
@@ -34,6 +35,20 @@ export default function SignInScreen() {
       Alert.alert('Success', 'Check your email to confirm your account');
     } catch (e: any) {
       Alert.alert('Sign Up Error', e.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setLoading(true);
+    try {
+      await signInWithGoogle();
+    } catch (e: unknown) {
+      const message = getGoogleSignInError(e);
+      if (message !== 'Sign in cancelled') {
+        Alert.alert('Google Sign-In Error', message);
+      }
     } finally {
       setLoading(false);
     }
@@ -74,6 +89,20 @@ export default function SignInScreen() {
         disabled={loading}
       >
         <Text style={styles.secondaryButtonText}>Create Account</Text>
+      </Pressable>
+
+      <View style={styles.divider}>
+        <View style={styles.dividerLine} />
+        <Text style={styles.dividerText}>or</Text>
+        <View style={styles.dividerLine} />
+      </View>
+
+      <Pressable
+        style={[styles.button, styles.googleButton]}
+        onPress={handleGoogleSignIn}
+        disabled={loading}
+      >
+        <Text style={styles.googleButtonText}>Sign in with Google</Text>
       </Pressable>
 
       <Link href="/(auth)/forgot-password" asChild>
@@ -136,5 +165,30 @@ const styles = StyleSheet.create({
   linkText: {
     color: '#007AFF',
     fontSize: 14,
+  },
+  divider: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 20,
+  },
+  dividerLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: '#ccc',
+  },
+  dividerText: {
+    marginHorizontal: 10,
+    color: '#666',
+    fontSize: 14,
+  },
+  googleButton: {
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#ddd',
+  },
+  googleButtonText: {
+    color: '#333',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });

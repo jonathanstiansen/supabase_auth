@@ -69,7 +69,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    Linking.getInitialURL().then((u) => u && handle(u))
+    Linking.getInitialURL().then((u) => { if (u) handle(u) })
     const sub = Linking.addEventListener('url', (e) => handle(e.url))
     return () => sub.remove()
   }, [])
