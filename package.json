@@ -21,9 +21,9 @@
     "emulator:list": "emulator -list-avds",
     "emulator:cold": "emulator -avd Pixel_API34 -no-snapshot-load",
     "adb:devices": "adb devices -l",
-    "adb:open": "adb shell am start -a android.intent.action.VIEW -d \"exp+android-supabase-test://expo-development-client/?url=http://localhost:8081\" com.levelapp.levelapp",
-    "adb:deeplink:callback": "adb shell am start -a android.intent.action.VIEW -d \"levelup.hockey.demo://auth/callback?code=TEST\" com.levelapp.levelapp",
-    "adb:deeplink:reset": "adb shell am start -a android.intent.action.VIEW -d \"levelup.hockey.demo://auth/reset\" com.levelapp.levelapp",
+    "adb:open": "adb shell am start -a android.intent.action.VIEW -d \"exp+android-supabase-test://expo-development-client/?url=http://localhost:8081\" hockey.levelup.app",
+    "adb:deeplink:callback": "adb shell am start -a android.intent.action.VIEW -d \"hockey.levelup.app://auth/callback?code=TEST\" hockey.levelup.app",
+    "adb:deeplink:reset": "adb shell am start -a android.intent.action.VIEW -d \"hockey.levelup.app://auth/reset\" hockey.levelup.app",
     "adb:logs": "adb logcat -s ReactNativeJS:V",
     "adb:reverse": "adb reverse tcp:54321 tcp:54321",
     "supabase:start": "DOCKER_HOST=unix:///var/run/docker.sock npx supabase start",
@@ -37,7 +37,14 @@
     "supabase:migration:list": "DOCKER_HOST=unix:///var/run/docker.sock npx supabase migration list",
     "draft": "npx eas-cli@latest workflow:run create-draft.yml",
     "development-builds": "npx eas-cli@latest workflow:run create-development-builds.yml",
-    "deploy": "npx eas-cli@latest workflow:run deploy-to-production.yml"
+    "deploy": "npx eas-cli@latest workflow:run deploy-to-production.yml",
+    "eas:build:dev": "npx eas build --platform android --profile development",
+    "eas:build:preview": "npx eas build --platform android --profile preview",
+    "eas:build:production": "npx eas build --platform android --profile production",
+    "eas:build:dev:local": "npx eas build --platform android --profile development --local",
+    "eas:build:preview:local": "npx eas build --platform android --profile preview --local",
+    "eas:credentials": "npx eas credentials --platform android",
+    "eas:credentials:sha1": "keytool -printcert -jarfile"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",

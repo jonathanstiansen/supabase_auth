@@ -1,5 +1,83 @@
 # Android Supabase Test
 
+## Quick Start for New Team Members
+
+```zsh
+# 1. Clone and install
+git clone <repo-url>
+cd android-supabase-test
+npm install
+
+# 2. Set up environment variables
+cp .env.example .env
+# Edit .env with your Supabase credentials
+
+# 3. Login to Expo (required for EAS builds)
+npx eas login
+
+# 4. Run locally
+npm run start
+npm run android  # In another terminal
+```
+
+### Build Commands
+
+| Command | Description |
+|---------|-------------|
+| `npm run eas:build:dev` | Development build (uses local debug keystore) |
+| `npm run eas:build:preview` | Preview/QA build (uses local debug keystore) |
+| `npm run eas:build:production` | Production build (uses EAS-managed keystore) |
+
+**Note**: Development and preview builds use `credentials.json` (local debug keystore). Production builds require EAS team access for the managed keystore.
+
+---
+
+## EAS Build Profiles & Google OAuth Setup
+
+### Build Profiles
+
+| Profile | Command | Distribution | Use Case |
+|---------|---------|--------------|----------|
+| `development` | `npm run eas:build:dev` | Internal (APK) | Dev client with hot reload |
+| `preview` | `npm run eas:build:preview` | Internal (APK) | Testing before production |
+| `production` | `npm run eas:build:production` | Store (AAB) | Play Store release |
+
+### Signing Keys (SHA1 Fingerprints)
+
+Each build profile uses different signing credentials. Add all SHA1s to Google Cloud Console for OAuth to work across all builds.
+
+| Build Type | SHA1 Fingerprint |
+|------------|------------------|
+| Local debug | `5E:8F:16:06:2E:A3:CD:2C:4A:0D:54:78:76:BA:A6:F3:8C:AB:F6:25` |
+| EAS production | `38:22:89:F9:02:33:0E:11:47:44:D8:05:77:96:12:2A:ED:C8:B2:65` |
+
+#### EAS Production Keystore Details
+
+- **Configuration**: `productionCredsLevelUp20260101` (Default)
+- **Type**: JKS
+- **Key Alias**: `0067a3844b96c2c8790cc5fe5dab4f92`
+- **SHA256**: `71:68:DC:FC:E5:40:7A:2B:D5:DD:8A:AC:7E:75:B6:C6:F4:CA:07:89:FF:1C:BA:6B:A7:A3:63:F0:7A:08:A2:6B`
+
+### Getting SHA1 from a Build
+
+```zsh
+# From an AAB or APK file
+npm run eas:credentials:sha1 -- build-latest.aab
+
+# Manage EAS credentials (interactive)
+npm run eas:credentials
+```
+
+### Google Cloud Console Setup
+
+1. Go to **APIs & Services > Credentials**
+2. Create/edit **Android OAuth client**
+3. Add each SHA1 fingerprint with package name: `hockey.levelup.app`
+
+This allows the same OAuth client to work for debug, preview, and production builds.
+
+---
+
 ## Building Android APK
 
 ### Prerequisites
@@ -53,7 +131,7 @@ adb install -r build-*.apk
 ### Launch App
 
 ```zsh
-adb shell am start -n com.levelapp.levelapp/.MainActivity
+adb shell am start -n hockey.levelup.app/.MainActivity
 ```
 
 ## Android Emulator Setup (Mac)

@@ -1,0 +1,39 @@
+# Dependencies (rebuilt on EAS)
+node_modules/
+
+# Local builds
+*.apk
+*.aab
+*.apks
+app_apks/
+app_signed/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local env (secrets set via eas secret)
+.env
+.env.local
+.back.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Documentation/notes (optional)
+thoughts/
+TODO.md

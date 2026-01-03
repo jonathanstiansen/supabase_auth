@@ -7,8 +7,10 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
+      "credentialsSource": "local",
       "android": {
-        "image": "latest"
+        "image": "latest",
+        "buildType": "apk"
       },
       "ios": {
         "image": "latest"
@@ -23,8 +25,10 @@
     "preview": {
       "distribution": "internal",
       "channel": "main",
+      "credentialsSource": "local",
       "android": {
-        "image": "latest"
+        "image": "latest",
+        "buildType": "apk"
       },
       "ios": {
         "image": "latest"
@@ -33,6 +37,7 @@
     "production": {
       "channel": "production",
       "autoIncrement": true,
+      "credentialsSource": "remote",
       "android": {
         "image": "latest"
       },

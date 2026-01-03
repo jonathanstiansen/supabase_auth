@@ -18,6 +18,9 @@ expo-env.d.ts
 *.key
 *.mobileprovision
 
+# Keep debug keystore (well-known credentials, safe to commit)
+!debug.keystore
+
 # Metro
 .metro-health-check*
 
@@ -31,7 +34,23 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+.back.env.local
+
+# Build artifacts
+*.apk
+*.aab
+*.apks
+app_apks/
+app_signed/
+
+# Claude Code
+.claude/
+
+# Notes/temp
+thoughts/
+TODO.md
 
 # typescript
 *.tsbuildinfo
