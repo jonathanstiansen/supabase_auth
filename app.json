@@ -5,12 +5,12 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "com.levelapp.levelapp",
+    "scheme": "hockey.levelup.app",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.levelapp.levelapp"
+      "bundleIdentifier": "hockey.levelup.app"
     },
     "android": {
       "adaptiveIcon": {
@@ -21,14 +21,14 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.levelapp.levelapp",
+      "package": "hockey.levelup.app",
       "intentFilters": [
         {
           "action": "VIEW",
           "category": ["BROWSABLE", "DEFAULT"],
           "data": [
-            { "scheme": "com.levelapp.levelapp", "host": "auth", "pathPrefix": "/callback" },
-            { "scheme": "com.levelapp.levelapp", "host": "auth", "pathPrefix": "/reset" }
+            { "scheme": "hockey.levelup.app", "host": "auth", "pathPrefix": "/callback" },
+            { "scheme": "hockey.levelup.app", "host": "auth", "pathPrefix": "/reset" }
           ]
         }
       ]

@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { supabase } from './supabase'
 
-const APP_SCHEME = 'com.levelapp.levelapp'
+const APP_SCHEME = 'hockey.levelup.app'
 export const resetRedirectTo = `${APP_SCHEME}://auth/reset`
 
 const RECOVERY_PENDING_KEY = 'supabase_recovery_pending'
