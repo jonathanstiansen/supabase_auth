@@ -18,9 +18,6 @@ expo-env.d.ts
 *.key
 *.mobileprovision
 
-# Keep debug keystore (well-known credentials, safe to commit)
-!debug.keystore
-
 # Metro
 .metro-health-check*
 

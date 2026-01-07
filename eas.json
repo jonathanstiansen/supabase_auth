@@ -7,7 +7,6 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "credentialsSource": "local",
       "android": {
         "image": "latest",
         "buildType": "apk"
@@ -25,7 +24,6 @@
     "preview": {
       "distribution": "internal",
       "channel": "main",
-      "credentialsSource": "local",
       "android": {
         "image": "latest",
         "buildType": "apk"

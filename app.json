@@ -69,14 +69,13 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "fffea044-042c-4f1f-9fb0-37b9b6893eff"
+        "projectId": "07e18063-a456-457c-a535-c24ffd73df57"
       }
     },
-    "owner": "philia",
-    "updates": {
-      "url": "https://u.expo.dev/fffea044-042c-4f1f-9fb0-37b9b6893eff"
+    "owner": "leveluphockey",
+    "runtimeVersion": {
+      "policy": "fingerprint"
     },
-    "runtimeVersion": "1.0.0",
     "ios": {
       "bundleIdentifier": "hockey.levelup.app"
     }
