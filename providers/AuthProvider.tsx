@@ -21,8 +21,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [recovery, setRecovery] = useState(false)
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (error) {
+        console.error('getSession error:', error.message)
+      }
       setSession(data.session)
+      setLoading(false)
+    }).catch((err) => {
+      console.error('getSession failed:', err)
       setLoading(false)
     })
 

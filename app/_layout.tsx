@@ -1,5 +1,6 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Slot, useRouter, useSegments } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
@@ -9,10 +10,20 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useLogDeepLinks } from '@/hooks/useLogDeepLinks';
 import { AuthProvider, useAuth } from '@/providers/AuthProvider';
 
+// Prevent auto-hide before app is ready
+SplashScreen.preventAutoHideAsync();
+
 function RootLayoutNav() {
   const { session, loading, recovery } = useAuth();
   const segments = useSegments();
   const router = useRouter();
+
+  // Hide splash screen when auth state is determined
+  useEffect(() => {
+    if (!loading) {
+      SplashScreen.hideAsync();
+    }
+  }, [loading]);
 
   useEffect(() => {
     if (loading) return;
